@@ -1,10 +1,22 @@
 "use client";
 import Link from "next/link";
+import { Bitcount_Single } from "next/font/google";
+import { Ubuntu } from "next/font/google";
 import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import "../globals.css";
 import toast from "react-hot-toast";
+
+const bitcountSingle = Bitcount_Single({
+  weight: "400",
+  display: "swap",
+});
+
+const ubuntu = Ubuntu({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+});
 
 export default function Loginpage() {
   const [user, setUser] = React.useState({
@@ -18,6 +30,11 @@ export default function Loginpage() {
   const router = useRouter();
 
   const onLogin = async () => {
+    if (buttonDisabled) {
+      toast.error("Please fill all details");
+      return;
+    }
+
     try {
       setLoading(true);
       await axios.post("/api/users/login", user);
@@ -40,34 +57,39 @@ export default function Loginpage() {
   }, [user]);
 
   return (
-    <div className="bg-black text-white">
-      <div className="flex flex-col items-center justify-center min-h-screen py-2">
-        <h1>Login</h1>
+    <div className={`bg-primary text-secondary`}>
+      <div
+        className={`flex flex-col items-center justify-center min-h-screen py-2 ${ubuntu.className}`}
+      >
+        <h1 className={`${bitcountSingle.className} text-5xl`}>Login</h1>
         <hr />
-        <label htmlFor="email">email</label>
-        <input
-          className="p-1 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-700"
-          id="email"
-          type="email "
-          value={user.email}
-          onChange={(e) => setUser({ ...user, email: e.target.value })}
-          placeholder="email"
-        />
-        <label htmlFor="password">password</label>
-        <input
-          className="p-1 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-700"
-          id="password"
-          type="password"
-          value={user.password}
-          onChange={(e) => setUser({ ...user, password: e.target.value })}
-          placeholder="password"
-        />
-        <button
-          onClick={onLogin}
-          className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600"
-        >
-          {loading ? "Processing" : "Login"}
-        </button>
+        <div className="flex flex-col bg-dark p-5 m-2 rounded-lg">
+          <label htmlFor="email">email</label>
+          <input
+            className="p-1 border-2 border-accent rounded-lg mb-4 focus:outline-none focus:border-primary text-primary"
+            id="email"
+            type="email "
+            value={user.email}
+            onChange={(e) => setUser({ ...user, email: e.target.value })}
+            placeholder="email"
+          />
+          <label htmlFor="password">password</label>
+          <input
+            className="p-1 border-2 border-accent rounded-lg mb-4 focus:outline-none focus:border-primary text-primary"
+            id="password"
+            type="password"
+            value={user.password}
+            onChange={(e) => setUser({ ...user, password: e.target.value })}
+            placeholder="password"
+          />
+          <button
+            onClick={onLogin}
+            className="p-2 border-2 border-secondary bg-primary cursor-pointer rounded-lg mb-4 focus:outline-none focus:border-accent"
+          >
+            {loading ? "Processing" : "Login"}
+          </button>
+        </div>
+        <Link href="/forgot-password">Forgot-password?</Link>
         <Link href="/signup">Visit SignUp page</Link>
       </div>
     </div>

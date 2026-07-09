@@ -5,20 +5,34 @@ export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
 
   const isPublicPath =
-    path === "/login" || path === "/signup" || path === "/verifyemail";
+    path === "/" ||
+    path === "/login" ||
+    path === "/signup" ||
+    path === "/verify-email" ||
+    path === "/forgot-password" ||
+    path.startsWith("/reset-password");
 
   const token = request.cookies.get("token")?.value || "";
 
-  if (isPublicPath && token) {
-    return NextResponse.redirect(new URL("/", request.nextUrl));
+  if (isPublicPath && token && path !== "/") {
+    return NextResponse.redirect(new URL("/", request.url));
   }
 
   if (!isPublicPath && !token) {
-    return NextResponse.redirect(new URL("/login", request.nextUrl));
+    return NextResponse.redirect(new URL("/login", request.url));
   }
+
+  return NextResponse.next();
 }
 
-// See "Matching Paths" below to learn more
 export const config = {
-  matcher: ["/", "/profile/:path*", "/login", "/signup", "/verifyemail"],
+  matcher: [
+    "/",
+    "/profile/:path*",
+    "/login",
+    "/signup",
+    "/verify-email",
+    "/forgot-password",
+    "/reset-password/:path*",
+  ],
 };

@@ -49,6 +49,7 @@ export async function POST(request: NextRequest) {
       httpOnly: true,
     });
 
+    console.log(environmentVariables);
     return response;
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
