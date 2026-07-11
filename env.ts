@@ -4,7 +4,7 @@ export const envSchema = z.object({
   MONGO_URL: z
     .string()
     .url(
-      "mongodb+srv://baegan189_db_user:Baeganisgreat12@cluster0.8dj0c3n.mongodb.net/",
+      "mongodb+srv://baegan189_db_user:Baeganisgreat12@cluster0.8dj0c3n.mongodb.net/fullstackapplication",
     ),
   TOKEN_SECRET: z.string().min(1),
   DOMAIN: z.string().url("http://localhost:3000"),
